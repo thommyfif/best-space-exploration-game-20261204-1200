@@ -21,8 +21,8 @@ export function stageShot(game, name) {
 
   if (name === 'title') {
     game.state = 'title';
-    cam.x = CONFIG.worldWidth / 2;
-    cam.y = CONFIG.worldHeight / 2;
+    cam.x = 850;
+    cam.y = 1120;
     cam.zoom = 1;
     game.best = 67;
     return;
@@ -67,7 +67,7 @@ export function stageShot(game, name) {
     cam.zoom = 1;
     cam.x = ship.x + 40;
     cam.y = ship.y;
-    game.toast = { text: 'CHART 50% — 3 OF 6 ANOMALIES', until: 9999 };
+    game.toast = null;
     return;
   }
 
@@ -103,7 +103,7 @@ export function stageShot(game, name) {
   cam.x = reef.x - 60;
   cam.y = reef.y;
   game.toast = { text: 'DISCOVERY — EMBER REEF CHARTED', until: 9999 };
-  game.flash = 0.5;
+  game.flash = 0.35;
   game.trauma = 0.45;
   game.particles.length = 0;
   for (let i = 0; i < 46; i++) {

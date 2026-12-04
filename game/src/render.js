@@ -435,17 +435,17 @@ function drawShip(ctx, cam, view, ship, world, t) {
   }
   if (best) dish = Math.atan2(best.y - ship.y, best.x - ship.x) - ship.angle;
   ctx.save();
-  ctx.translate(-4 * z, 8 * z);
+  ctx.translate(-2 * z, -8 * z);
   ctx.rotate(dish);
   ctx.strokeStyle = '#e8ecf7';
   ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.moveTo(0, 0);
-  ctx.lineTo(10 * z, 0);
+  ctx.lineTo(8 * z, 0);
   ctx.stroke();
   ctx.fillStyle = '#e8ecf7';
   ctx.beginPath();
-  ctx.arc(11 * z, 0, 3 * z, 0, Math.PI * 2);
+  ctx.arc(9 * z, 0, 2.5 * z, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
   ctx.restore();
@@ -477,6 +477,26 @@ function drawParticles(ctx, cam, view, particles) {
     ctx.beginPath();
     ctx.arc(s.x, s.y, Math.max(0.6, p.size * cam.zoom), 0, Math.PI * 2);
     ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawRings(ctx, cam, view, rings) {
+  for (const r of rings) {
+    const s = toScreen(cam, view, r.x, r.y);
+    const a = Math.max(0, r.life / r.maxLife);
+    ctx.globalAlpha = a * 0.8;
+    ctx.strokeStyle = '#bfe9ff';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, r.r * cam.zoom, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.globalAlpha = a * 0.35;
+    ctx.strokeStyle = '#6fd3c9';
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, r.r * cam.zoom, 0, Math.PI * 2);
+    ctx.stroke();
   }
   ctx.globalAlpha = 1;
 }
@@ -813,7 +833,8 @@ export function render(ctx, view, game) {
     drawAnomaly(ctx, cam, view, a, game.time, ship.scanTarget === a);
   }
   drawParticles(ctx, cam, view, game.particles);
-  if (game.state !== 'title') drawShip(ctx, cam, view, ship, world, game.time);
+  drawRings(ctx, cam, view, game.rings);
+  drawShip(ctx, cam, view, ship, world, game.time);
   ctx.restore();
 
   // Discovery flash: a brief wash, toned down in calm mode.

@@ -134,9 +134,9 @@ export const ANOMALIES = [
 export const PALETTE = {
   spaceTop: '#070a1d',
   spaceBottom: '#120a2e',
-  nebulaTeal: 'rgba(46, 164, 168, 0.16)',
-  nebulaViolet: 'rgba(124, 92, 220, 0.16)',
-  nebulaAmber: 'rgba(232, 179, 74, 0.10)',
+  nebulaTeal: 'rgba(46, 164, 168, 0.26)',
+  nebulaViolet: 'rgba(124, 92, 220, 0.26)',
+  nebulaAmber: 'rgba(232, 179, 74, 0.16)',
   starWhite: '#ffffff',
   starWarm: '#ffe9b8',
   starCool: '#bcd8ff',

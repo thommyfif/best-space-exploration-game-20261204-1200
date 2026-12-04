@@ -167,9 +167,9 @@ function update(dt) {
   game.flash = Math.max(0, game.flash - dt * 1.8);
 
   if (game.state === 'title') {
-    // Slow drift over the Veil behind the title.
-    game.cam.x = CONFIG.worldWidth / 2 + Math.cos(game.time * 0.05) * 260;
-    game.cam.y = CONFIG.worldHeight / 2 + Math.sin(game.time * 0.04) * 180;
+    // Slow drift over the relay and the Meridian, parked beneath the title.
+    game.cam.x = 850 + Math.cos(game.time * 0.05) * 120;
+    game.cam.y = 1120 + Math.sin(game.time * 0.04) * 40;
     stepParticles(dt);
     return;
   }
@@ -338,10 +338,12 @@ function boot() {
     const warm = Number.isFinite(prewarm) ? prewarm : 0;
     for (let i = 0; i < warm; i++) {
       game.time += CONFIG.step;
+      game.flash = Math.max(0, game.flash - CONFIG.step * 1.8);
+      game.trauma = Math.max(0, game.trauma - CONFIG.shakeDecay * CONFIG.step);
       stepParticles(CONFIG.step);
       if (shotName === 'title') {
-        game.cam.x = CONFIG.worldWidth / 2 + Math.cos(game.time * 0.05) * 260;
-        game.cam.y = CONFIG.worldHeight / 2 + Math.sin(game.time * 0.04) * 180;
+        game.cam.x = 850 + Math.cos(game.time * 0.05) * 120;
+        game.cam.y = 1120 + Math.sin(game.time * 0.04) * 40;
       }
     }
     render(ctx, view(), game);

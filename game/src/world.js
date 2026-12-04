@@ -17,9 +17,9 @@ export function buildWorld(seed) {
   // Each star keeps its world position; the renderer offsets by camera * depth.
   const stars = [];
   const layers = [
-    { count: 340, depth: 0.25, sizeMin: 0.6, sizeMax: 1.4, alphaMin: 0.25, alphaMax: 0.6 },
-    { count: 210, depth: 0.5, sizeMin: 0.9, sizeMax: 1.9, alphaMin: 0.4, alphaMax: 0.85 },
-    { count: 90, depth: 0.8, sizeMin: 1.4, sizeMax: 2.6, alphaMin: 0.6, alphaMax: 1.0 },
+    { count: 430, depth: 0.25, sizeMin: 0.6, sizeMax: 1.4, alphaMin: 0.25, alphaMax: 0.6 },
+    { count: 260, depth: 0.5, sizeMin: 0.9, sizeMax: 1.9, alphaMin: 0.4, alphaMax: 0.85 },
+    { count: 110, depth: 0.8, sizeMin: 1.4, sizeMax: 2.6, alphaMin: 0.6, alphaMax: 1.0 },
   ];
   for (const layer of layers) {
     for (let i = 0; i < layer.count; i++) {
@@ -43,7 +43,7 @@ export function buildWorld(seed) {
     clouds.push({
       x: rng.soft() * w,
       y: rng.soft() * h,
-      r: rng.range(220, 520),
+      r: rng.range(260, 600),
       tint: rng.pick(cloudTints),
       depth: 0.35,
     });
