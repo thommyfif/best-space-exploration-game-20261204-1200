@@ -378,6 +378,9 @@ window.__game = {
     }
     return best ? { x: best.x, y: best.y, name: best.name, dist: Math.round(bestD) } : null;
   },
+  get relay() { return { x: game.world.relay.x, y: game.world.relay.y }; },
+  get pods() { return game.world.pods.filter((p) => !p.taken).map((p) => ({ x: p.x, y: p.y })); },
+  get transmit() { return game.ship.transmitProgress; },
 };
 
 boot();
