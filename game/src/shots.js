@@ -21,8 +21,8 @@ export function stageShot(game, name) {
 
   if (name === 'title') {
     game.state = 'title';
-    cam.x = 850;
-    cam.y = 1120;
+    cam.x = 830;
+    cam.y = 1140;
     cam.zoom = 1;
     game.best = 67;
     return;

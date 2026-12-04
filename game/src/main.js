@@ -168,8 +168,8 @@ function update(dt) {
 
   if (game.state === 'title') {
     // Slow drift over the relay and the Meridian, parked beneath the title.
-    game.cam.x = 850 + Math.cos(game.time * 0.05) * 120;
-    game.cam.y = 1120 + Math.sin(game.time * 0.04) * 40;
+    game.cam.x = 830 + Math.cos(game.time * 0.05) * 60;
+    game.cam.y = 1140 + Math.sin(game.time * 0.04) * 25;
     stepParticles(dt);
     return;
   }
@@ -342,8 +342,8 @@ function boot() {
       game.trauma = Math.max(0, game.trauma - CONFIG.shakeDecay * CONFIG.step);
       stepParticles(CONFIG.step);
       if (shotName === 'title') {
-        game.cam.x = 850 + Math.cos(game.time * 0.05) * 120;
-        game.cam.y = 1120 + Math.sin(game.time * 0.04) * 40;
+        game.cam.x = 830 + Math.cos(game.time * 0.05) * 60;
+        game.cam.y = 1140 + Math.sin(game.time * 0.04) * 25;
       }
     }
     render(ctx, view(), game);

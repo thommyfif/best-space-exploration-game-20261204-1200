@@ -405,13 +405,13 @@ function drawShip(ctx, cam, view, ship, world, t) {
     ctx.closePath();
     ctx.fill();
   }
-  // Hull: a surveyor's dart, amber-edged, ink-bellied.
+  // Hull: a surveyor's dart, amber-edged, ink-bellied. Flat stern so the
+  // nose always reads as the front; the flame leaves from the stern.
   ctx.fillStyle = '#c8ccd9';
   ctx.beginPath();
   ctx.moveTo(20 * z, 0);
   ctx.lineTo(2 * z, -8 * z);
   ctx.lineTo(-14 * z, -7 * z);
-  ctx.lineTo(-18 * z, 0);
   ctx.lineTo(-14 * z, 7 * z);
   ctx.lineTo(2 * z, 8 * z);
   ctx.closePath();
@@ -827,10 +827,15 @@ export function render(ctx, view, game) {
   }
   drawBackground(ctx, cam, view, world, game.time);
   drawRelay(ctx, cam, view, world, game.time);
-  for (const p of world.pods) drawPod(ctx, cam, view, p, game.time);
-  for (const s of world.storms) drawStorm(ctx, cam, view, s, game.time, ship);
-  for (const a of world.anomalies) {
-    drawAnomaly(ctx, cam, view, a, game.time, ship.scanTarget === a);
+  // On the title screen only the relay and the parked Meridian show: pods,
+  // storms and anomalies would crowd the title text, so they stay hidden
+  // until the run begins.
+  if (game.state !== 'title') {
+    for (const p of world.pods) drawPod(ctx, cam, view, p, game.time);
+    for (const s of world.storms) drawStorm(ctx, cam, view, s, game.time, ship);
+    for (const a of world.anomalies) {
+      drawAnomaly(ctx, cam, view, a, game.time, ship.scanTarget === a);
+    }
   }
   drawParticles(ctx, cam, view, game.particles);
   drawRings(ctx, cam, view, game.rings);
