@@ -27,6 +27,8 @@ cpSync(join(repoRoot, 'game'), join(outDir, 'game'), { recursive: true });
 cpSync(join(repoRoot, 'screenshots'), join(outDir, 'screenshots'), { recursive: true });
 
 // Permissions: files 0644, directories 0755, from the moment they exist.
+// fixModes chmods a directory's children; the two top-level directories
+// get their own chmod here. The output directory itself is never touched.
 function fixModes(dir: string): void {
   for (const entry of readdirSync(dir)) {
     const path = join(dir, entry);
@@ -39,6 +41,8 @@ function fixModes(dir: string): void {
     }
   }
 }
+chmodSync(join(outDir, 'game'), 0o755);
+chmodSync(join(outDir, 'screenshots'), 0o755);
 fixModes(join(outDir, 'game'));
 fixModes(join(outDir, 'screenshots'));
 
