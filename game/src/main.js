@@ -366,6 +366,16 @@ window.__game = {
   get best() { return game.best; },
   get time() { return game.world.time; },
   get log() { return game.log.map((e) => `${e.time} ${e.text}`); },
+  get nearestAnomaly() {
+    let best = null;
+    let bestD = Infinity;
+    for (const a of game.world.anomalies) {
+      if (a.scanned) continue;
+      const d = Math.hypot(a.x - game.ship.x, a.y - game.ship.y);
+      if (d < bestD) { bestD = d; best = a; }
+    }
+    return best ? { x: best.x, y: best.y, name: best.name, dist: Math.round(bestD) } : null;
+  },
 };
 
 boot();
